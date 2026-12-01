@@ -17,12 +17,13 @@ export type TeamMember = {
 };
 
 // The founder, shown in her own spotlight section above the team grid.
-// `program` is her field of study (shown small, under "Founder").
+// `program` is her current title/background (shown small, under "Founder").
 export const founder = {
   name: "Monsserrat Berrum",
   role: "Founder",
-  program: "Computer Science, University of Illinois Chicago",
+  program: "UIC Computer Science Alumna · Software Engineer at JPMorgan Chase & Co.",
   photo: "/images/team/monsserrat-full.jpg" as string | null,
+  linkedin: "https://www.linkedin.com/in/monsbe2509/" as string | null,
   quote:
     "I created the Women in STEM Summit alongside an incredible team because, as a first-generation Latina in engineering and technology, I've experienced obstacles many women face in these fields. But what has kept me going, even during moments of doubt, has been the women I've met along the way. Women who shared similar paths, challenges, and dreams. Their stories made me feel seen, supported, and empowered, and reminded me that I was never alone.",
 };

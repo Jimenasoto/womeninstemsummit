@@ -145,9 +145,20 @@ export default function AboutPage() {
               <p className="text-xs font-bold uppercase tracking-wide text-magenta-deep mb-1 text-center sm:text-left">
                 {founder.role}
               </p>
-              <p className="font-display font-black text-2xl text-ink mb-1 text-center sm:text-left">
-                {founder.name}
-              </p>
+              {founder.linkedin ? (
+                <a
+                  href={founder.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-display font-black text-2xl text-ink mb-1 hover:text-magenta-deep transition-colors text-center sm:text-left w-full sm:w-auto"
+                >
+                  {founder.name}
+                </a>
+              ) : (
+                <p className="font-display font-black text-2xl text-ink mb-1 text-center sm:text-left">
+                  {founder.name}
+                </p>
+              )}
               <p className="text-sm text-ink-muted mb-4 text-center sm:text-left">
                 {founder.program}
               </p>
