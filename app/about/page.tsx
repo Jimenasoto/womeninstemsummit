@@ -7,7 +7,7 @@ import { StatCounter } from "@/components/StatCounter";
 import { Reveal } from "@/components/Reveal";
 import { InspireIcon, EmpowerIcon, ConnectIcon } from "@/components/icons";
 import { event } from "@/content/event";
-import { team } from "@/content/team";
+import { team, founder } from "@/content/team";
 
 export const metadata: Metadata = {
   title: "About",
@@ -123,12 +123,46 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* ============ TEAM ============ */}
+      {/* ============ FOUNDER ============ */}
+      {/* Photo overlaps the quote card (negative margin, pulled above/beside
+          it with a higher z-index) rather than sitting inside a tidy circle,
+          an intentionally more editorial, "pinned photo" composition. */}
       <Section tone="bg">
+        <Reveal>
+          <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-stretch">
+            {founder.photo && (
+              <div className="relative z-10 w-40 sm:w-52 mx-auto sm:mx-0 -mb-12 sm:mb-0 sm:-mr-12 shrink-0">
+                <Image
+                  src={founder.photo}
+                  alt={founder.name}
+                  width={400}
+                  height={600}
+                  className="w-full h-auto rounded-[1.75rem] object-cover border-4 border-surface shadow-[0_20px_40px_rgba(42,27,94,0.25)] rotate-[-3deg]"
+                />
+              </div>
+            )}
+            <Card className="w-full pt-20 sm:pt-10 px-8 sm:px-10 sm:pl-20 pb-10">
+              <p className="text-xs font-bold uppercase tracking-wide text-magenta-deep mb-1 text-center sm:text-left">
+                {founder.role}
+              </p>
+              <p className="font-display font-black text-2xl text-ink mb-1 text-center sm:text-left">
+                {founder.name}
+              </p>
+              <p className="text-sm text-ink-muted mb-4 text-center sm:text-left">
+                {founder.program}
+              </p>
+              <p className="text-ink leading-relaxed italic">&ldquo;{founder.quote}&rdquo;</p>
+            </Card>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* ============ TEAM ============ */}
+      <Section tone="surface">
         <Reveal>
           <div className="max-w-2xl mb-12">
             <h2 className="font-display font-black text-3xl sm:text-4xl text-ink mb-3">
-              Meet the team behind it
+              This year, carried forward by
             </h2>
             <p className="text-ink-muted">
               Organized by {event.organizer.name}, {event.organizer.region}.

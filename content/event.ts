@@ -47,8 +47,7 @@ export const event = {
     },
     linkedin: {
       label: "Women in STEM Summit",
-      // Swap in the real LinkedIn company page URL once it exists.
-      url: "https://www.linkedin.com/company/women-in-stem-summit",
+      url: "https://www.linkedin.com/company/illuminating-the-future",
     },
   },
 
