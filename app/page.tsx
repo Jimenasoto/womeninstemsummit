@@ -7,12 +7,10 @@ import { GlowOrbs } from "@/components/GlowOrbs";
 import { Countdown } from "@/components/Countdown";
 import { StatCounter } from "@/components/StatCounter";
 import { LogoMarquee } from "@/components/LogoMarquee";
-import { SpeakerCard } from "@/components/SpeakerCard";
 import { Reveal } from "@/components/Reveal";
 import { EmailCapture } from "@/components/EmailCapture";
 import { event } from "@/content/event";
 import { config } from "@/content/config";
-import { speakers } from "@/content/speakers";
 import { galleryPhotos } from "@/content/gallery";
 
 const DAY_HIGHLIGHTS = [
@@ -147,25 +145,6 @@ export default function HomePage() {
                 <p className="text-xs font-bold text-magenta-deep uppercase tracking-wide">{item.time}</p>
                 <p className="mt-1 font-display font-bold text-ink leading-snug">{item.label}</p>
               </Card>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* ============ SPEAKER TEASER ============ */}
-      <Section tone="surface">
-        <Reveal>
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-ink">Speakers</h2>
-            <Link href="/speakers" className="font-bold text-magenta-deep hover:text-magenta-deep-dark">
-              Meet them all &rarr;
-            </Link>
-          </div>
-        </Reveal>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-          {speakers.slice(0, 4).map((speaker, i) => (
-            <Reveal key={speaker.id} delay={i * 0.06}>
-              <SpeakerCard speaker={speaker} />
             </Reveal>
           ))}
         </div>
