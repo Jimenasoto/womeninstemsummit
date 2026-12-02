@@ -85,7 +85,7 @@ export default function LastYearPage() {
             A few sessions from the day
           </h2>
           <p className="text-ink-muted mb-10 max-w-xl">
-            16 workshops in all. Here&apos;s a taste.
+            {event.previousSummit.workshops} workshops in all. Here&apos;s a taste.
           </p>
         </Reveal>
         <div className="flex flex-wrap gap-3">

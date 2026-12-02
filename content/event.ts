@@ -92,8 +92,9 @@ export const event = {
   // Last year's numbers, the strongest proof point on the whole site.
   // These power the animated stats band on Home and the recap on Last Year.
   previousSummit: {
+    year: 2026,
     attendees: "200+",
-    workshops: 16,
+    workshops: 18,
     companies: "15+",
     volunteers: 40,
   },
