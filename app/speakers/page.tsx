@@ -85,6 +85,18 @@ function KeynoteCard({ speaker }: { speaker: PastSpeaker }) {
           <p className="text-ink-muted leading-relaxed">
             {speaker.bio ?? `Delivered the opening keynote at the ${event.previousSummit.year} summit.`}
           </p>
+          {speaker.linkedin && (
+            <a
+              href={speaker.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 self-start inline-flex items-center gap-2 text-sm font-bold text-magenta-deep hover:text-magenta-deep-dark"
+            >
+              <LinkedInIcon className="w-4 h-4 text-[#0a66c2]" />
+              Connect on LinkedIn
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </Card>
     </div>
@@ -104,10 +116,19 @@ function Glow({ className }: { className?: string }) {
   );
 }
 
-/** Full-bleed portrait with a glowing edge; name, company and session sit over the photo. */
-function GlowSpeakerCard({ speaker }: { speaker: PastSpeaker }) {
+function LinkedInIcon({ className }: { className?: string }) {
   return (
-    <div className="group relative">
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+    </svg>
+  );
+}
+
+/** Full-bleed portrait with a glowing edge; name, role and session sit over the photo.
+ * Links to the speaker's LinkedIn when one is set. */
+function GlowSpeakerCard({ speaker }: { speaker: PastSpeaker }) {
+  const body = (
+    <>
       <Glow />
       <div className="relative aspect-[4/5] rounded-3xl overflow-hidden ring-1 ring-white/50 bg-gradient-to-br from-magenta via-purple to-violet">
         {speaker.photo ? (
@@ -126,21 +147,48 @@ function GlowSpeakerCard({ speaker }: { speaker: PastSpeaker }) {
           </div>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#6a1fc4]/90 via-[#7603d9]/45 to-transparent px-4 sm:px-5 pb-4 sm:pb-5 pt-16 [text-shadow:0_1px_8px_rgba(42,27,94,0.45)]">
+        {speaker.linkedin && (
+          <span className="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/85 backdrop-blur text-[#0a66c2] shadow-sm transition group-hover:bg-white">
+            <LinkedInIcon className="w-4 h-4" />
+          </span>
+        )}
+
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#6a1fc4]/90 via-[#7603d9]/45 to-transparent px-4 sm:px-5 pb-4 sm:pb-5 pt-20 [text-shadow:0_1px_8px_rgba(42,27,94,0.45)]">
           <p className="text-[0.65rem] sm:text-xs font-bold uppercase tracking-wider text-[#ffb8d6]">
             {speaker.company}
           </p>
           <p className="font-display font-bold text-white text-base sm:text-xl leading-tight mt-0.5">
             {speaker.name}
           </p>
+          {speaker.jobTitle && (
+            <p className="text-[0.7rem] sm:text-xs text-white/80 leading-snug mt-1 line-clamp-2">
+              {speaker.jobTitle}
+            </p>
+          )}
           {speaker.title && (
-            <p className="text-xs sm:text-sm text-white/85 leading-snug mt-1.5 line-clamp-3">
+            // Always reserve three lines (leading-snug = 1.375em each) so the
+            // divider sits at the same height on every card in a row.
+            <p className="text-xs sm:text-sm font-semibold text-white leading-snug mt-2 pt-2 border-t border-white/25 line-clamp-3 box-content h-[4.125em]">
               {speaker.title}
             </p>
           )}
         </div>
       </div>
-    </div>
+    </>
+  );
+
+  if (!speaker.linkedin) return <div className="group relative">{body}</div>;
+
+  return (
+    <a
+      href={speaker.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${speaker.name} on LinkedIn (opens in a new tab)`}
+      className="group relative block rounded-3xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-magenta/60"
+    >
+      {body}
+    </a>
   );
 }
 
@@ -268,7 +316,7 @@ export default function SpeakersPage() {
           {panelists.length > 0 && (
             <div className="max-w-5xl mx-auto mb-16">
               <Reveal>
-                <SubHeading>Women in STEM Panel Series</SubHeading>
+                <SubHeading>Women in Power Panel Series</SubHeading>
               </Reveal>
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
                 {panelists.map((speaker, i) => (
@@ -284,13 +332,13 @@ export default function SpeakersPage() {
             <figure className="relative rounded-3xl overflow-hidden aspect-[16/9] sm:aspect-[21/9]">
               <Image
                 src="/images/last-year/workshop-speaker.jpg"
-                alt="A speaker presenting to a room of attendees during a workshop at the summit"
+                alt="Amari Griffin presenting to a room of attendees during her workshop at the summit"
                 fill
                 sizes="(min-width: 1024px) 1024px, 100vw"
                 className="object-cover object-[50%_30%]"
               />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-6 py-5 text-white font-bold text-sm sm:text-base">
-                A workshop in session at the {event.previousSummit.year} summit
+                Amari Griffin (eBay) leading STEM + Business: Non-traditional Career Paths
               </figcaption>
             </figure>
           </Reveal>
@@ -342,6 +390,11 @@ export default function SpeakersPage() {
                         <p className="font-display font-bold text-ink leading-snug mt-0.5">
                           {workshop.title}
                         </p>
+                        {workshop.speakers && workshop.speakers.length > 0 && (
+                          <p className="text-sm text-ink-muted leading-snug mt-1">
+                            Led by {workshop.speakers.join(", ")}
+                          </p>
+                        )}
                       </li>
                     ))}
                   </ul>
