@@ -11,7 +11,7 @@ export type FaqItem = {
 export const faq: FaqItem[] = [
   {
     question: "Is there a cost to attend?",
-    answer: "There's no cost to attend this year. Just register below to save your spot.",
+    answer: "Pricing depends on the venue, which is still being finalized. We'll share details when registration opens. Fill out the interest form on the Register page to hear first.",
   },
   {
     question: "Who can attend?",
@@ -31,7 +31,7 @@ export const faq: FaqItem[] = [
   {
     question: "Can I upload my resume?",
     answer:
-      "This summit is about community first, not a recruiting event, but if you'd like feedback or exposure to our sponsoring companies, you're welcome to upload a resume ahead of time. It's completely optional. You'll find the upload link on the Register page.",
+      "This summit is about community first, not a recruiting event, but if you'd like feedback or exposure to our sponsoring companies, you're welcome to upload a resume ahead of time. It's completely optional. Resume submissions will open when registration opens.",
   },
   {
     question: "Is the venue accessible?",
@@ -41,6 +41,6 @@ export const faq: FaqItem[] = [
   {
     question: "What about dietary needs?",
     answer:
-      "Breakfast, lunch, and dinner are provided. The registration form includes a field for dietary restrictions and allergies so we can accommodate you.",
+      "Breakfast, lunch, and dinner are provided. When registration opens, we'll ask about dietary restrictions and allergies so we can accommodate you.",
   },
 ];

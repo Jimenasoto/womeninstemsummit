@@ -10,12 +10,13 @@
 // ============================================================================
 
 export const config = {
-  // Paste the real registration form link here (Google Form, Luma, etc.)
-  // Every "Register" button and link on the site reads from this one value.
-  registerUrl: "https://forms.gle/REPLACE-WITH-REGISTRATION-FORM",
+  // The interest form link. The "Fill out the interest form" buttons on the
+  // Register page read from this value. (Every "Register Now" button on the
+  // site goes to the /register page.)
+  interestFormUrl: "https://forms.gle/ywJrJHQMR9unPQwf8",
 
-  // Paste the real resume-upload link here (this may be the same form as
-  // registration, or a separate one, both are supported).
+  // Resume uploads open with registration. Not shown on the site right now;
+  // paste the real link here and re-add the button on the Register page then.
   resumeUploadUrl: "https://forms.gle/REPLACE-WITH-RESUME-UPLOAD-FORM",
 
   // Where the Sponsor packet PDF lives in /public. Drop the real PDF at this

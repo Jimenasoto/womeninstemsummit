@@ -5,7 +5,7 @@ import clsx from "clsx";
 type Variant = "primary" | "secondary" | "ghost" | "ghost-light";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-  // Solid magenta, white text: the one unmissable CTA (Register). Uses the
+  // Solid magenta, white text: the one unmissable CTA (Register Now). Uses the
   // AA-safe darkened magenta (6.3:1+ with white), not the exact brand hex,
   // which only clears 4.22:1, see the comment in globals.css.
   primary: "bg-magenta-deep text-white hover:bg-magenta-deep-dark",

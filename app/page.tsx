@@ -10,7 +10,6 @@ import { LogoMarquee } from "@/components/LogoMarquee";
 import { Reveal } from "@/components/Reveal";
 import { EmailCapture } from "@/components/EmailCapture";
 import { event } from "@/content/event";
-import { config } from "@/content/config";
 import { galleryPhotos } from "@/content/gallery";
 
 const DAY_HIGHLIGHTS = [
@@ -90,8 +89,8 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 mt-8">
-            <Button href={config.registerUrl} external variant="primary">
-              Register
+            <Button href="/register" variant="primary">
+              Register Now
             </Button>
             <Button href="/sponsors" variant="secondary">
               Become a Sponsor
@@ -205,7 +204,7 @@ export default function HomePage() {
       <Section tone="surface">
         <Reveal className="flex flex-col items-center text-center gap-5">
           <h2 className="font-display font-black text-3xl sm:text-4xl text-ink">
-            Not ready to register? Stay in the loop.
+            Not sure yet? Stay in the loop.
           </h2>
           <p className="text-ink-muted max-w-md">
             We&apos;ll email you when speakers, workshops, and the venue are announced.

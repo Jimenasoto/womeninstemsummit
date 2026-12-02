@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import clsx from "clsx";
-import { config } from "@/content/config";
 import { Button } from "@/components/Button";
 
 const LINKS = [
@@ -63,8 +62,8 @@ export function Navbar() {
           </ul>
 
           <div className="hidden lg:block">
-            <Button href={config.registerUrl} external variant="primary" className="!px-5 !py-2.5 !text-sm">
-              Register
+            <Button href="/register" variant="primary" className="!px-5 !py-2.5 !text-sm">
+              Register Now
             </Button>
           </div>
 
@@ -108,8 +107,8 @@ export function Navbar() {
               ))}
             </ul>
             <div className="mt-4">
-              <Button href={config.registerUrl} external variant="primary" className="w-full">
-                Register
+              <Button href="/register" variant="primary" className="w-full">
+                Register Now
               </Button>
             </div>
           </div>

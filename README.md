@@ -33,11 +33,12 @@ a content change. Each file is commented at the top explaining what it controls.
 | `content/faq.ts` | The FAQ accordion |
 | `content/gallery.ts` | Last Year's photos, attendee quotes, workshop highlights |
 
-### How to: swap the registration or resume-upload link
+### How to: swap the interest form or resume-upload link
 
-Open `content/config.ts`, replace `registerUrl` and/or `resumeUploadUrl` with the real links.
-Every "Register" button and the resume-upload link on the whole site read from these two
-values, you only change them once.
+Open `content/config.ts` and replace `interestFormUrl` and/or `resumeUploadUrl`.
+Every "Register Now" button on the site goes to the `/register` page, which currently says
+registration opens soon and links to the interest form. When registration opens, update the
+copy and buttons in `app/register/page.tsx` (the resume upload button was removed until then).
 
 ### How to: reveal a workshop as sponsors confirm
 
