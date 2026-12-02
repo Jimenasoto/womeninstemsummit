@@ -15,7 +15,7 @@ import { galleryPhotos } from "@/content/gallery";
 const DAY_HIGHLIGHTS = [
   { time: "9:00 AM", label: "Check In & Breakfast" },
   { time: "10:00 AM", label: "Keynote Speaker" },
-  { time: "11:00 AM", label: "Women in Power Panel" },
+  { time: "11:00 AM", label: "Latinas in STEM Cafecito" },
   { time: "12:00 PM", label: "Workshop Sessions" },
   { time: "4:20 PM", label: "Career Fair" },
   { time: "5:30 PM", label: "Dinner & Networking" },

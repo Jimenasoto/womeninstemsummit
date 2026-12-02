@@ -144,7 +144,7 @@ export default function SponsorsPage() {
                 Be the first to sign on. Every tier is available, and workshop slots fill on a
                 first-confirmed basis.
               </p>
-              <Button href={`mailto:${event.contact.email}`} variant="primary">
+              <Button href="/contact" variant="primary">
                 Become a sponsor
               </Button>
             </Card>
@@ -179,7 +179,7 @@ export default function SponsorsPage() {
       <Section tone="surface">
         <Reveal className="flex flex-col items-center text-center gap-5 max-w-xl mx-auto">
           <h2 className="font-display font-black text-2xl sm:text-3xl text-ink">
-            Ready to talk sponsorship?
+            Ready to support?
           </h2>
           <p className="text-ink-muted">
             Download the full sponsorship packet, or reach out directly and we&apos;ll follow up
@@ -189,7 +189,7 @@ export default function SponsorsPage() {
             <Button href={config.sponsorPacketUrl} external variant="secondary">
               Download the packet (PDF)
             </Button>
-            <Button href={`mailto:${event.contact.email}`} variant="primary">
+            <Button href="/contact" variant="primary">
               Contact us
             </Button>
           </div>
