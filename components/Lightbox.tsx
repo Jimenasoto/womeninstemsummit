@@ -70,13 +70,19 @@ export function Lightbox({ photos }: { photos: GalleryPhoto[] }) {
       >
         {active && (
           <div className="relative">
-            <Image
-              src={active.src}
-              alt={active.alt}
-              width={1200}
-              height={900}
-              className="max-w-[92vw] max-h-[80vh] w-auto h-auto rounded-2xl object-contain"
-            />
+            <div className="rounded-2xl overflow-hidden shadow-xl max-w-[92vw] max-h-[80vh] flex flex-col bg-surface">
+              <Image
+                src={active.src}
+                alt={active.alt}
+                width={1200}
+                height={900}
+                className="w-auto h-auto max-w-[92vw] max-h-[calc(80vh-0.875rem)] object-contain"
+              />
+              <div
+                className="h-3.5 bg-gradient-to-r from-magenta via-purple to-violet"
+                aria-hidden="true"
+              />
+            </div>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}

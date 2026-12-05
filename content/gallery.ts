@@ -13,16 +13,16 @@ export type GalleryPhoto = {
 
 export const galleryPhotos: GalleryPhoto[] = [
   {
-    src: "/images/last-year/speaker-mic.jpg",
-    alt: "A SHPEtinas organizer speaking into a microphone to welcome attendees",
+    src: "/images/last-year/keynote-opening.jpg",
+    alt: "A packed lecture hall at UIC watching the opening keynote",
   },
   {
-    src: "/images/last-year/panel-audience.jpg",
-    alt: "Attendees in a lecture hall listening to the Women in Power panel",
+    src: "/images/last-year/physical-journey-talk.jpg",
+    alt: "A speaker's bio slide, 'Physical Journey,' projected on screen during a talk",
   },
   {
-    src: "/images/last-year/startup-booth.jpg",
-    alt: "Attendees chatting at a lunch exhibit table under the 'Climbing up the Ladder' workshop display",
+    src: "/images/last-year/panel-discussion-closeup.jpg",
+    alt: "Five panelists seated at the SHPE Region 6 table during a discussion",
   },
 ];
 
