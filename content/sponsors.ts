@@ -7,54 +7,62 @@
 // clean "open for 2027" state instead of a blank gap.
 // ============================================================================
 
-export type TierName = "Platinum" | "Gold" | "Silver" | "Bronze";
+export type TierName = "Gold" | "Silver" | "Bronze" | "Ally";
 
 export const tiers: { name: TierName; price: string }[] = [
-  { name: "Platinum", price: "$10,000+" },
-  { name: "Gold", price: "$7,500" },
-  { name: "Silver", price: "$5,000" },
-  { name: "Bronze", price: "$2,500" },
+  { name: "Gold", price: "$5,000+" },
+  { name: "Silver", price: "$2,000" },
+  { name: "Bronze", price: "$1,000" },
+  { name: "Ally", price: "$500*" },
 ];
+
+// Footnote for the Ally tier's asterisk, shown under the tier cards.
+export const allyFootnote =
+  "*Ally sponsors are listed by name only (no logo) on printed and digital agenda and signage.";
 
 // The full benefit-by-tier comparison table, straight from the packet.
 export const benefitMatrix: { benefit: string; tiers: TierName[] }[] = [
   {
+    benefit: "Printed/digital agenda logos and signage (*only name will be listed for Ally)",
+    tiers: ["Gold", "Silver", "Bronze", "Ally"],
+  },
+  {
     benefit: "Corporate logo on all electronic communications",
-    tiers: ["Platinum", "Gold", "Silver", "Bronze"],
+    tiers: ["Gold", "Silver", "Bronze"],
   },
   {
     benefit: "Access to conducting a workshop for attendees",
-    tiers: ["Platinum", "Gold", "Silver", "Bronze"],
+    tiers: ["Gold", "Silver", "Bronze"],
   },
   {
     benefit: "Social media promotion (LinkedIn, Instagram, Facebook)",
-    tiers: ["Platinum", "Gold", "Silver"],
+    tiers: ["Gold", "Silver"],
   },
   {
-    benefit: "Corporate banner display at SHPE Region 6 activities",
-    tiers: ["Platinum", "Gold"],
+    benefit: "Opportunity to display corporate banner at SHPE Region 6 activities",
+    tiers: ["Gold", "Silver"],
   },
   {
     benefit: "Resume booklet",
-    tiers: ["Platinum", "Gold"],
+    tiers: ["Gold"],
   },
   {
     benefit: "Keynote speaker slot (Opening Ceremony)",
-    tiers: ["Platinum"],
-  },
-  {
-    benefit: "Private networking dinner with the committee team",
-    tiers: ["Platinum"],
+    tiers: ["Gold"],
   },
 ];
+
+// From the packet's Sponsorship Form page: how excess funding is handled.
+export const sponsorshipDisclaimer =
+  "Excess funding will be divided between the chapters that volunteered at the event and will be used to support their future programming, attendance to the SHPE National Conference, professional development, or other organizational initiatives.";
 
 // Sponsors confirmed for THIS year, grouped by tier. Starts empty, the
 // Sponsors page shows an "open for 2027" state per tier until these fill in.
 export const confirmedSponsors: Record<TierName, { name: string; logo: string | null }[]> = {
-  Platinum: [],
   Gold: [],
   Silver: [],
   Bronze: [],
+  Ally: [],
 };
 
 // The workshop types a sponsor can choose to host, from the packet's

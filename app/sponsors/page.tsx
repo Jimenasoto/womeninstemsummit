@@ -5,7 +5,14 @@ import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { event } from "@/content/event";
 import { config } from "@/content/config";
-import { tiers, benefitMatrix, confirmedSponsors, workshopHostingOptions } from "@/content/sponsors";
+import {
+  tiers,
+  benefitMatrix,
+  confirmedSponsors,
+  workshopHostingOptions,
+  allyFootnote,
+  sponsorshipDisclaimer,
+} from "@/content/sponsors";
 
 export const metadata: Metadata = {
   title: "Sponsors",
@@ -48,7 +55,7 @@ export default function SponsorsPage() {
             <Reveal key={tier.name} delay={i * 0.06}>
               <Card
                 className={
-                  tier.name === "Platinum"
+                  tier.name === "Gold"
                     ? "p-6 h-full border-2 border-magenta-deep"
                     : "p-6 h-full"
                 }
@@ -61,6 +68,7 @@ export default function SponsorsPage() {
             </Reveal>
           ))}
         </div>
+        <p className="text-xs text-ink-muted mt-4">{allyFootnote}</p>
       </Section>
 
       {/* ============ BENEFITS COMPARISON ============ */}
@@ -193,6 +201,7 @@ export default function SponsorsPage() {
               Contact us
             </Button>
           </div>
+          <p className="text-xs text-ink-muted max-w-md pt-2">{sponsorshipDisclaimer}</p>
         </Reveal>
       </Section>
     </>
