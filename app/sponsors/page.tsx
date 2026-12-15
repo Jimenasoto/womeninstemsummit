@@ -43,7 +43,7 @@ export default function SponsorsPage() {
           </h1>
           <p className="text-lg text-ink-muted leading-relaxed">
             Last year, 15+ companies sponsored the summit, hosted workshops, and networked
-            directly from the room. Here&apos;s how to join support us in {new Date(event.date.iso).getFullYear()}!
+            directly from the room. Here&apos;s how to support us in {new Date(event.date.iso).getFullYear()}!
           </p>
         </Reveal>
       </Section>
