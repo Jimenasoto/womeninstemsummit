@@ -42,8 +42,8 @@ export default function SponsorsPage() {
             Meet 200+ future engineers, scientists, and leaders
           </h1>
           <p className="text-lg text-ink-muted leading-relaxed">
-            Last year, 15+ companies sponsored the summit, hosted workshops, and recruited
-            directly from the room. Here&apos;s how to join them in {new Date(event.date.iso).getFullYear()}.
+            Last year, 15+ companies sponsored the summit, hosted workshops, and networked
+            directly from the room. Here&apos;s how to join support us in {new Date(event.date.iso).getFullYear()}!
           </p>
         </Reveal>
       </Section>
@@ -149,8 +149,7 @@ export default function SponsorsPage() {
                 Sponsorship for {new Date(event.date.iso).getFullYear()} is open
               </p>
               <p className="text-ink-muted">
-                Be the first to sign on. Every tier is available, and workshop slots fill on a
-                first-confirmed basis.
+                Every tier is available, and workshop slots fill on a first-confirmed basis.
               </p>
               <Button href="/contact" variant="primary">
                 Become a sponsor
@@ -167,8 +166,7 @@ export default function SponsorsPage() {
             Workshop hosting options
           </h2>
           <p className="text-ink-muted mb-10 max-w-xl">
-            Every tier can host a workshop. Pick from the catalog below, or pitch your own.
-            Final assignments are confirmed with our Program Manager.
+            Every tier can host a workshop. Pick from the catalog below, or pitch your own!
           </p>
         </Reveal>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
